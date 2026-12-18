@@ -1,0 +1,61 @@
+[
+  {
+    "id": 756,
+    "name": "Switzerland",
+    "description": "Alpine scenes captured across Switzerland, 2024.",
+    "photos": [
+      "HalfMoonDome.jpeg",
+      "IcelandDune.jpeg",
+      "DSCF2623.jpg",
+      "DSCF2553.jpg",
+      "DSCF2681.jpg",
+      "DSCF2847.jpg",
+      "DSCF3715.jpg",
+      "DSCF5733.jpg",
+      "DSCF3879.jpg",
+      "CaliLighthouse.png",
+      "IcelandIceberg.png"
+    ]
+  },
+  {
+    "id": 352,
+    "name": "Iceland",
+    "description": "Glaciers, coastlines, and volcanic terrain from a 2023 journey across Iceland.",
+    "photos": [
+      "DSCF2883.jpg",
+      "DSCF2874.jpg",
+      "DSCF3274.jpg",
+      "DSCF3559.jpg",
+      "DSCF5866.jpg",
+      "IcelandCrevace.png",
+      "IcelandSnowMountain.png"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Canada",
+    "description": "A quiet moment captured close to home in Ontario.",
+    "photos": [
+      "DSCF3343.jpg"
+    ]
+  },
+  {
+    "id": 222,
+    "name": "El Salvador",
+    "description": "Scenes from a 2025 trip through El Salvador.",
+    "photos": [
+      "Golden Gate Bridge.png",
+      "IcelandBWMountain.png"
+    ]
+  },
+  {
+    "id": 840,
+    "name": "United States",
+    "description": "Coastal views from California, 2021.",
+    "photos": [
+      "IcelandCarMountain.png",
+      "IcelandWaterfall.png",
+      "WoodstockSilo.png"
+    ]
+  }
+]
