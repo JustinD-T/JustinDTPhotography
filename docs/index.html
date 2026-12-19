@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Justin DT Photography</title><link rel=icon href=media/avatar.png type=image/png><meta name=description content="Justin Domagala-Tang is a fine art photographer based in Woodstock ON, London ON, and Delft, South Holland."><meta name=author content="Justin Domagala-Tang"><meta property="og:title" content="Justin DT Photography"><meta property="og:description" content="Justin Domagala-Tang is a fine art photographer based in Woodstock ON, London ON, and Delft, South Holland."><meta property="og:type" content="website"><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><link rel=preconnect href=https://cdn.skypack.dev crossorigin><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preload as=image href=media/Bkrd.jpg><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.css><link rel=stylesheet href=assets/style.css><nav id=navbar><a class=nav-left href=#hero><img class=nav-logo src=media/avatar.png alt>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Justin DT Photography</title><link rel=icon href=media/avatar.png type=image/png><meta name=description content="Justin Domagala-Tang is a fine art photographer based in Woodstock ON, London ON, and Delft, South Holland."><meta name=author content="Justin Domagala-Tang"><meta property="og:title" content="Justin DT Photography"><meta property="og:description" content="Justin Domagala-Tang is a fine art photographer based in Woodstock ON, London ON, and Delft, South Holland."><meta property="og:type" content="website"><link rel=preconnect href=https://cdnjs.cloudflare.com crossorigin><link rel=preconnect href=https://cdn.skypack.dev crossorigin><link rel=preload as=image href=media/Bkrd.jpg><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.css><link rel=stylesheet href=assets/style.css><nav id=navbar><a class=nav-left href=#hero><img class=nav-logo src=media/avatar.png alt>
 <span class=nav-brand>Justin D-T Photography</span></a><div class=nav-center><a href=#nature class=nav-link>Nature</a>
 <a href=#fashion class=nav-link>Fashion</a>
 <a href=#analogue_port class=nav-link>Analogue</a></div><div class=nav-right><a href=mailto:JustinDTPhotography@hotmail.com target=_blank><img src=assets/icons/email.svg alt>
@@ -88,54 +88,47 @@
           return filename.replace(/^\d+_/, "");
         }
 
+        
+        
+        
+        const natureContainer = document.querySelector(natureImagesSel);
+        const allNatureItems = Array.from(natureContainer.children);
+
+        function setVisibleItems(keep) {
+          allNatureItems.forEach((item) => item.remove());
+          keep.forEach((item) => natureContainer.appendChild(item));
+          grids["nature"].syncElements();
+        }
+
         function applyFilter(entry) {
-          const items = document.querySelectorAll(`${natureImagesSel} > div`);
-          items.forEach((item) => {
+          const keep = allNatureItems.filter((item) => {
             const img = item.querySelector("img");
-            const base = stripPrefix(decodeURIComponent(img.src.split("/").pop()));
-            const match = entry.photos.includes(base);
-            item.hidden = !match;
-            if (match) {
-              item.removeAttribute("data-grid-skip");
-            } else {
-              item.setAttribute("data-grid-skip", "true");
-            }
+            const base = stripPrefix(decodeURIComponent(img.getAttribute("src").split("/").pop()));
+            return entry.photos.includes(base);
           });
           if (natureDesc) natureDesc.textContent = entry.description;
           filterBar.hidden = false;
-          grids["nature"].renderItems();
+          setVisibleItems(keep);
         }
 
         function resetFilter() {
-          const items = document.querySelectorAll(`${natureImagesSel} > div`);
-          items.forEach((item) => {
-            item.hidden = false;
-            item.removeAttribute("data-grid-skip");
-          });
           if (natureDesc) natureDesc.textContent = originalDesc;
           filterBar.hidden = true;
           svg.querySelectorAll(".map-country.active").forEach((n) => n.classList.remove("active"));
-          grids["nature"].renderItems();
+          setVisibleItems(allNatureItems);
         }
         filterReset.addEventListener("click", resetFilter);
 
         Promise.all([
           fetch("assets/data/nature-travel.json").then((r) => r.json()),
-          fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json()),
-          import("https://cdn.jsdelivr.net/npm/d3-geo@3/+esm"),
-          import("https://cdn.jsdelivr.net/npm/topojson-client@3/+esm"),
-        ]).then(([travel, worldTopo, d3geo, topojson]) => {
+          fetch("assets/data/world-map.json").then((r) => r.json()),
+        ]).then(([travel, countries]) => {
           const byId = new Map(travel.map((e) => [String(e.id), e]));
-          const geo = topojson.feature(worldTopo, worldTopo.objects.countries);
 
-          const width = 960, height = 500;
-          const projection = d3geo.geoNaturalEarth1().fitSize([width, height], geo);
-          const path = d3geo.geoPath(projection);
-
-          geo.features.forEach((feature) => {
+          countries.forEach((country) => {
             const el = document.createElementNS(svgNS, "path");
-            el.setAttribute("d", path(feature));
-            const entry = byId.get(String(feature.id));
+            el.setAttribute("d", country.d);
+            const entry = byId.get(country.id);
             el.setAttribute("class", entry ? "map-country visited" : "map-country");
             if (entry) {
               el.addEventListener("click", () => {
@@ -149,7 +142,10 @@
             }
             svg.appendChild(el);
           });
-        }).catch((err) => console.error("Failed to load travel map:", err));
+        }).catch((err) => {
+          console.error("Failed to load travel map:", err);
+          infoHint.textContent = "The map could not be loaded. Please refresh the page and try again.";
+        });
       }
 
     </script>
